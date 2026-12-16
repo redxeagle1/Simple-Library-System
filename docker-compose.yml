@@ -1,0 +1,17 @@
+services:
+  oracle:
+    image: container-registry.oracle.com/database/free:latest
+    container_name: oracle-database
+    ports:
+      - "1521:1521"
+      - "5500:5500"
+    environment:
+      - ORACLE_PWD=${ORACLE_PWD}
+      - LIBRARIAN_PWD=${LIBRARIAN_PWD}
+    volumes:
+      - oracle_oradata:/opt/oracle/oradata:Z
+      - ./db/init:/opt/oracle/scripts/setup:ro,Z # bind mount
+
+volumes:
+  oracle_oradata:
+    name: my_solution_oracle_data
