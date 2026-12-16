@@ -7,11 +7,9 @@ services:
       - "5500:5500"
     environment:
       - ORACLE_PWD=${ORACLE_PWD}
-      - LIBRARIAN_PWD=${LIBRARIAN_PWD}
     volumes:
       - oracle_oradata:/opt/oracle/oradata:Z
-      - ./db/init:/opt/oracle/scripts/setup:ro,Z # bind mount
-
+      - ./db/init:/opt/oracle/scripts/startup:ro,Z # to apply our schema
 volumes:
   oracle_oradata:
-    name: my_solution_oracle_data
+    name: oracle-database-volume
