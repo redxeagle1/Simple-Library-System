@@ -2,20 +2,41 @@
 left to right direction
 hide circle
 
-/'
-  refer to https://plantuml.com/ie-diagram#ea995898864fb0ea
-  to know more about the * in the code 
-'/
+' #region Styling
+  skinparam linetype ortho
+  skinparam roundcorner 8
+  skinparam shadowing false
+  skinparam backgroundColor #FAFAFA
+
+  skinparam entity {
+    BorderThickness 1.5
+    FontColor #1E293B
+    AttributeFontColor #334155
+    AttributeFontSize 12
+  }
+
+  skinparam arrow {
+    Color #475569
+    FontColor #334155
+    Thickness 1.2
+  }
+' #endregion
+
+
 
 ' #region Entities
-  entity "Publisher" as publisher {
+  /'
+  refer to https://plantuml.com/ie-diagram#ea995898864fb0ea
+  to know more about the * in the code 
+  '/
+  entity "Publisher" as publisher #EBF3FA;line:2B547E;header:2B547E {
     * PublisherID : INTEGER <<PK>>
     --
     * ISNI : CHAR(16)
     * Name : VARCHAR(100)
   }
 
-  entity "Book" as book {
+  entity "Book" as book #EBF3FA;line:2B547E;header:2B547E {
     * BookID : INTEGER <<PK>>
     --
     * PublisherID : INTEGER <<FK>>
@@ -26,7 +47,7 @@ hide circle
     * Status : VARCHAR(20)
   }
 
-  entity "Student" as student {
+  entity "Student" as student #EBF3FA;line:2B547E;header:2B547E {
     * StudentID : INTEGER <<PK>>
     --
     * Name : VARCHAR(100)
@@ -35,7 +56,7 @@ hide circle
   }
 
   ' Functional dependency form
-  entity "Borrowing" as borrow{
+    entity "Borrowing" as borrow #FEF3C7;line:B45309;header:B45309{
     * BorrowID : INTEGER <<PK>>
     --
     * BookID <<FK>>
@@ -47,18 +68,18 @@ hide circle
   }
 
   ' transitive dependency form
-    entity "Genre" as genre{
+    entity "Genre" as genre #ECFDF5;line:047857;header:047857 {
       * BookID <<PK, FK>>
       ' based on the BISAC Code
       * Book_Genre  VARCHAR(255)
     }
 
-    entity "Keywords" as keyword{
+    entity "Keywords" as keyword #ECFDF5;line:047857;header:047857 {
       * BookID <<PK, FK>>
       * Book_Keyword  VARCHAR(255)
     }
 
-    entity "Author" as author{
+    entity "Author" as author #ECFDF5;line:047857;header:047857 {
       * BookID <<PK, FK>>
       * Author : VARCHAR(255)
     }

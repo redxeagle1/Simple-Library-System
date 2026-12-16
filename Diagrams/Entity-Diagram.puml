@@ -2,16 +2,52 @@
 left to right direction
 title Library Management System
 
-entity Publisher {
+
+' #region Styling
+skinparam backgroundColor #FAFAFA
+skinparam shadowing false
+skinparam defaultFontColor #1E293B
+skinparam defaultFontSize 13
+
+<style>
+chenDiagram {
+  entity {
+    BackgroundColor #DBEAFE
+    LineColor #1D4ED8
+    LineThickness 1.5
+    FontColor #1E3A8A
+  }
+  relationship {
+    BackgroundColor #FEF3C7
+    LineColor #D97706
+    LineThickness 1.5
+    FontColor #78350F
+  }
+  attribute {
+    BackgroundColor #F8FAFC
+    LineColor #64748B
+    LineThickness 1.2
+    FontColor #334155
+  }
+  arrow {
+    LineColor #475569
+    LineThickness 1.3
+    FontColor #334155
+  }
+}
+</style>
+' #endregion
+
+entity Publisher #DBEAFE {
     ISNI : STRING<<key>>
     Publisher_Name : STRING
 }
 
-relationship publish{
+relationship publish #FEF3C7{
 
 }
 
-entity Book {
+entity Book #DBEAFE{
     ISBN <<key>>
     Author : STRING <<multi>>
     "Title" as BookTitle : STRING
@@ -23,17 +59,17 @@ entity Book {
 
 }
 
-entity Student{
+entity Student #DBEAFE{
     StudentID <<key>>
     Student_Name : STRING
     Phone_Number : INTEGER
     Current_Activity : STRING
 }
 
-relationship borrow {
+relationship borrow #FEF3C7{
     Date_Of_Borrow : DATE
     Borrow_Deadline_Date : DATE
-    Fine_Amount : 
+    Fine_Amount : DECIMAL
 }
 
 Student =1= borrow
