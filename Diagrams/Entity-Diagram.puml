@@ -1,0 +1,46 @@
+@startchen "Library Management System"
+left to right direction
+title Library Management System
+
+entity Publisher {
+    ISNI : STRING<<key>>
+    Publisher_Name : STRING
+}
+
+relationship publish{
+
+}
+
+entity Book {
+    ISBN <<key>>
+    Author : STRING <<multi>>
+    "Title" as BookTitle : STRING
+    Page_Count : INTEGER
+    Status : STRING
+    Keywords : STRING <<multi>>
+    /'BISAC Code'/ BookGenre : STRING <<multi>>
+    Publiscation_Date : DATE
+
+}
+
+entity Student{
+    StudentID <<key>>
+    Student_Name : STRING
+    Phone_Number : INTEGER
+    Current_Activity : STRING
+}
+
+relationship borrow {
+    Date_Of_Borrow : DATE
+    Borrow_Deadline_Date : DATE
+    Fine_Amount : 
+}
+
+Student =1= borrow
+Book =N= borrow
+
+Publisher -1- publish
+Book =N= publish
+
+@endchen
+
