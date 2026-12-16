@@ -1,0 +1,45 @@
+@startuml "Library Management System"
+left to right direction
+' hide circle
+
+/'
+refer to https://plantuml.com/ie-diagram#ea995898864fb0ea
+to know more about the * in the code 
+
+'/
+entity "Publisher" as publisher {
+  * PublisherID : INTEGER <<PK>>
+  --
+  * ISNI : CHAR(16)
+  * Name : VARCHAR(100)
+}
+
+entity "Book" as book {
+  * BookID : INTEGER <<PK>>
+  --
+  * PublisherID : INTEGER <<FK>>
+  StudentID : INTEGER <<FK>>
+  * ISBN : VARCHAR(20)
+  * Title : VARCHAR(200)
+  * Author : VARCHAR(255)
+  Publication_Date : DATE
+  BookGenre : VARCHAR(255)
+  Page_Count : INTEGER
+  * Status : VARCHAR(20)
+  Keywords : VARCHAR(255)
+  Date_Of_Borrow : DATE
+  Borrow_Deadline_Date : DATE
+  Fine_Amount : DECIMAL(10,2)
+}
+
+entity "Student" as student {
+  * StudentID : INTEGER <<PK>>
+  --
+  * Name : VARCHAR(100)
+  Phone_Number : VARCHAR(20)
+  Current_Activity : VARCHAR(100)
+}
+
+publisher ||--o{ book : publishes
+student |o--o{ book : borrows
+@enduml
