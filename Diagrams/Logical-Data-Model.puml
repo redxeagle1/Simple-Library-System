@@ -1,45 +1,83 @@
 @startuml "Library Management System"
 left to right direction
-' hide circle
+hide circle
 
 /'
-refer to https://plantuml.com/ie-diagram#ea995898864fb0ea
-to know more about the * in the code 
-
+  refer to https://plantuml.com/ie-diagram#ea995898864fb0ea
+  to know more about the * in the code 
 '/
-entity "Publisher" as publisher {
-  * PublisherID : INTEGER <<PK>>
-  --
-  * ISNI : CHAR(16)
-  * Name : VARCHAR(100)
-}
 
-entity "Book" as book {
-  * BookID : INTEGER <<PK>>
-  --
-  * PublisherID : INTEGER <<FK>>
-  StudentID : INTEGER <<FK>>
-  * ISBN : VARCHAR(20)
-  * Title : VARCHAR(200)
-  * Author : VARCHAR(255)
-  Publication_Date : DATE
-  BookGenre : VARCHAR(255)
-  Page_Count : INTEGER
-  * Status : VARCHAR(20)
-  Keywords : VARCHAR(255)
-  Date_Of_Borrow : DATE
-  Borrow_Deadline_Date : DATE
-  Fine_Amount : DECIMAL(10,2)
-}
+' #region Entities
+  entity "Publisher" as publisher {
+    * PublisherID : INTEGER <<PK>>
+    --
+    * ISNI : CHAR(16)
+    * Name : VARCHAR(100)
+  }
 
-entity "Student" as student {
-  * StudentID : INTEGER <<PK>>
-  --
-  * Name : VARCHAR(100)
-  Phone_Number : VARCHAR(20)
-  Current_Activity : VARCHAR(100)
-}
+  entity "Book" as book {
+    * BookID : INTEGER <<PK>>
+    --
+    * PublisherID : INTEGER <<FK>>
+    * ISBN : VARCHAR(20)
+    * Title : VARCHAR(200)
+    Publication_Date : DATE
+    Page_Count : INTEGER
+    * Status : VARCHAR(20)
+  }
 
-publisher ||--o{ book : publishes
-student |o--o{ book : borrows
+  entity "Student" as student {
+    * StudentID : INTEGER <<PK>>
+    --
+    * Name : VARCHAR(100)
+    Phone_Number : VARCHAR(20)
+    Current_Activity : VARCHAR(100)
+  }
+
+  ' Functional dependency form
+  entity "Borrowing" as borrow{
+    * BorrowID : INTEGER <<PK>>
+    --
+    * BookID <<FK>>
+    * StudentID <<FK>>
+    * Date_Of_Borrow : DATE
+    * Borrow_Deadline_Date : DATE
+     Return_Date : DATE
+     Fine_Amount : DECIMAL(10,2)
+  }
+
+  ' transitive dependency form
+    entity "Genre" as genre{
+      * BookID <<PK, FK>>
+      ' based on the BISAC Code
+      * Book_Genre  VARCHAR(255)
+    }
+
+    entity "Keywords" as keyword{
+      * BookID <<PK, FK>>
+      * Book_Keyword  VARCHAR(255)
+    }
+
+    entity "Author" as author{
+      * BookID <<PK, FK>>
+      * Author : VARCHAR(255)
+    }
+' #endregion
+
+
+' #region Relationships
+
+  ' refer to https://plantuml.com/ie-diagram#a33822c778959028
+  ' to know more about relation
+
+  ' one and only one to many or zero 
+  publisher ||--o{ book : publishes
+  student ||--o{ borrow : borrows
+  book ||--o{ borrow : "borrowed in"
+
+  book ||--o{ genre : has
+  book ||--o{ keyword : has
+  book ||--|{ author : "written by"
+' #endregion 
+
 @enduml
